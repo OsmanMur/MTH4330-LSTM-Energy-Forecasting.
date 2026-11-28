@@ -24,3 +24,27 @@ class LSTM:
         self.bi = np.zeros(hidden_size)
         self.bc = np.zeros(hidden_size)
         self.bo = np.zeros(hidden_size)
+
+    def forward_step(self, x, h_prev, c_prev):
+        # Combine the previous hidden state and current input
+        combined = np.concatenate((h_prev, x))
+
+        # Forget gate
+        f = sigmoid(self.Wf @ combined + self.bf)
+
+        # Input gate
+        i = sigmoid(self.Wi @ combined + self.bi)
+
+        # Candidate cell state
+        c_candidate = np.tanh(self.Wc @ combined + self.bc)
+
+        # Update cell state
+        c = f * c_prev + i * c_candidate
+
+        # Output gate
+        o = sigmoid(self.Wo @ combined + self.bo)
+
+        # Update hidden state
+        h = o * np.tanh(c)
+
+        return h, c
