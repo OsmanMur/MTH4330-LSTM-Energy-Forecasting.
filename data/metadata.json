@@ -1,0 +1,93 @@
+{
+    "project": "LSTM-Based Electricity Demand Forecasting",
+    "course": "MTH 4330",
+    "seed": 42,
+    "forecast_horizon_hours": 1,
+    "input_features": 1,
+    "window_lengths": [
+        24,
+        48,
+        168
+    ],
+    "maximum_window": 168,
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15,
+    "minimum_valid_household_minutes": 45,
+    "normalization": "Training-only Min-Max",
+    "missing_value_policy": "Preserve NaN and exclude incomplete windows",
+    "target_selection": "Common eligible targets across all window lengths",
+    "forecast_protocol": "Rolling one-step-ahead forecasting",
+    "timestamp_policy": "Preserve recorded timestamps without timezone conversion",
+    "timestamp_storage": "Integer nanoseconds since Unix epoch",
+    "software_versions": {
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3"
+    },
+    "datasets": {
+        "PJM": {
+            "filename": "pjm.npz",
+            "unit": "MW",
+            "start": "2002-01-01 01:00:00",
+            "end": "2018-08-03 00:00:00",
+            "total_hours": 145392,
+            "valid_hours": 145358,
+            "missing_hours": 34,
+            "train_end": 101774,
+            "val_end": 123583,
+            "scaler": {
+                "data_min": 14544.0,
+                "data_max": 62009.0,
+                "data_range": 47465.0
+            },
+            "common_sample_counts": {
+                "train": 97550,
+                "val": 20964,
+                "test": 20964
+            }
+        },
+        "NYIS": {
+            "filename": "nyis.npz",
+            "unit": "MWh",
+            "start": "2022-01-01 00:00:00",
+            "end": "2024-12-31 23:00:00",
+            "total_hours": 26304,
+            "valid_hours": 26301,
+            "missing_hours": 3,
+            "train_end": 18412,
+            "val_end": 22358,
+            "scaler": {
+                "data_min": 11742.0,
+                "data_max": 30505.0,
+                "data_range": 18763.0
+            },
+            "common_sample_counts": {
+                "train": 18075,
+                "val": 3946,
+                "test": 3776
+            }
+        },
+        "Household": {
+            "filename": "household.npz",
+            "unit": "kW",
+            "start": "2006-12-16 17:00:00",
+            "end": "2010-11-26 21:00:00",
+            "total_hours": 34589,
+            "valid_hours": 34151,
+            "missing_hours": 438,
+            "train_end": 24212,
+            "val_end": 29400,
+            "scaler": {
+                "data_min": 0.12400000000000001,
+                "data_max": 6.560533333333334,
+                "data_range": 6.436533333333334
+            },
+            "common_sample_counts": {
+                "train": 22221,
+                "val": 4766,
+                "test": 4644
+            }
+        }
+    }
+}
