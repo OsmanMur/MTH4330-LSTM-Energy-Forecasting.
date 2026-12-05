@@ -25,6 +25,10 @@ class LSTM:
         self.bc = np.zeros(hidden_size)
         self.bo = np.zeros(hidden_size)
 
+        # Initialize the prediction layer
+        self.Wy = rng.normal(0, 0.1, hidden_size)
+        self.by = 0.0
+
     def forward_step(self, x, h_prev, c_prev):
         # Combine the previous hidden state and current input
         combined = np.concatenate((h_prev, x))
@@ -48,3 +52,8 @@ class LSTM:
         h = o * np.tanh(c)
 
         return h, c
+
+    def predict(self, h):
+        # Convert the hidden state into one prediction
+        y_pred = self.Wy @ h + self.by
+        return float(y_pred)
