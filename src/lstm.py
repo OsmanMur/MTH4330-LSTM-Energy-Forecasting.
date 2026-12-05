@@ -51,7 +51,18 @@ class LSTM:
         # Update hidden state
         h = o * np.tanh(c)
 
-        return h, c
+        cache = {
+            "combined": combined,
+            "h_prev": h_prev,
+            "c_prev": c_prev,
+            "f": f,
+            "i": i,
+            "c_candidate": c_candidate,
+            "o": o,
+            "c": c
+        }
+
+        return h, c, cache
 
     def predict(self, h):
         # Convert the hidden state into one prediction
