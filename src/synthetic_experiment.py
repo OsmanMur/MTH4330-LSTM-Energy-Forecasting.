@@ -132,12 +132,12 @@ def main():
     print(f"Test MAE: {test_mae:.8f}")
     print(f"Persistence MSE: {persistence_mse:.8f}")
 
-    results_dir = (
+    figures_dir = (
         Path(__file__).resolve().parents[1]
-        / "results"
+        / "figures"
     )
 
-    results_dir.mkdir(exist_ok=True)
+    figures_dir.mkdir(exist_ok=True)
 
     # Plot actual and predicted values.
     plt.figure(figsize=(12, 5))
@@ -162,7 +162,7 @@ def main():
     plt.tight_layout()
 
     plt.savefig(
-        results_dir / "synthetic_predictions.png",
+        figures_dir / "synthetic_predictions.png",
         dpi=200,
     )
 
@@ -190,7 +190,7 @@ def main():
     plt.tight_layout()
 
     plt.savefig(
-        results_dir / "synthetic_learning_curve.png",
+        figures_dir / "synthetic_learning_curve.png",
         dpi=200,
     )
 
