@@ -119,3 +119,54 @@ class LSTM:
         dh_prev = dcombined[:self.hidden_size]
 
         return dh_prev, dc_prev, grads
+
+    def forward_sequence(self, input_window):
+        """Predict the next value from a window of scalar or feature-vector readings."""
+        # Start with an empty memory: all zeros
+        hidden_state = np.zeros(self.hidden_size)
+        cell_state = np.zeros(self.hidden_size)
+
+        # Save every time step's numbers, because the backward pass needs them
+        saved_cache = []
+
+        # Walk through the window one hour at a time
+        for reading in input_window:
+            x = np.atleast_1d(reading)
+            hidden_state, cell_state, cache = self.forward_step(x, hidden_state, cell_state)
+            saved_cache.append(cache)
+
+        # Turn the last hidden state into the next-hour prediction
+        prediction = self.predict(hidden_state)
+
+        return prediction, hidden_state, saved_cache
+
+    def backward_sequence(self, prediction, actual_value, final_hidden_state, saved_caches):
+        # How fast the loss changes when the prediction changes
+        prediction_error_slope = 2 * (prediction - actual_value)
+
+        # Start every gradient at zero (the "bucket" we will add into)
+        gradients = {}
+        for name in ["Wf", "Wi", "Wc", "Wo", "bf", "bi", "bc", "bo"]:
+            gradients[name] = np.zeros_like(getattr(self, name))
+
+        # Gradients for the prediction layer
+        gradients["Wy"] = prediction_error_slope * final_hidden_state
+        gradients["by"] = prediction_error_slope
+
+        # The error enters the last hidden state first
+        dh = self.Wy * prediction_error_slope
+        dc = np.zeros(self.hidden_size)
+
+        # Walk backward through time, adding up each step's gradients
+        for cache in reversed(saved_caches):
+            dh, dc, step_gradients = self.backward_step(dh, dc, cache)
+            for name in step_gradients:
+                gradients[name] += step_gradients[name]
+
+        return gradients
+
+    def update_parameters(self, gradients, learning_rate):
+        # Move every weight a small step downhill
+        for name in gradients:
+            current_value = getattr(self, name)
+            setattr(self, name, current_value - learning_rate * gradients[name])
