@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from .lstm import LSTM
+from .optimizers import Adam
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +91,14 @@ def train(values, training_positions, validation_positions, config):
     window_size = config["window_size"]
     history = []
 
+    optimizer_name = config.get("optimizer", "sgd")
+
+    optimizer = (
+        Adam(learning_rate=config["learning_rate"])
+        if optimizer_name == "adam"
+        else None
+    )
+
     for epoch in range(1, config["epochs"] + 1):
         training_error = 0.0
         for target_index in training_positions:
@@ -98,7 +107,12 @@ def train(values, training_positions, validation_positions, config):
             prediction, hidden_state, caches = model.forward_sequence(window)
             training_error += (prediction - actual) ** 2
             gradients = model.backward_sequence(prediction, actual, hidden_state, caches)
-            model.update_parameters(gradients, config["learning_rate"])
+            if optimizer_name == "adam":
+                optimizer.step(model, gradients)
+            else:
+                model.update_parameters(
+                    gradients, config["learning_rate"]
+                )
 
         validation_error = 0.0
         for target_index in validation_positions:
@@ -119,8 +133,15 @@ def train(values, training_positions, validation_positions, config):
 
 def save_results(dataset_id, config, history):
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    history_path = RESULTS_DIR / f"{dataset_id}_loss_history.csv"
-    config_path = RESULTS_DIR / f"{dataset_id}_config.json"
+    run_id = config.get("run_id")
+    prefix = (
+        f"{dataset_id}_{run_id}"
+        if run_id
+        else dataset_id
+    )
+    history_path = RESULTS_DIR / f"{prefix}_loss_history.csv"
+    config_path = RESULTS_DIR / f"{prefix}_config.json"
+
     with history_path.open("w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow([
@@ -147,6 +168,18 @@ def main():
     parser.add_argument("--hidden-size", type=int, default=4)
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--learning-rate", type=float, default=0.01)
+    parser.add_argument(
+        "--optimizer",
+        choices=["sgd", "adam"],
+        default="sgd",
+    )
+
+    parser.add_argument(
+        "--run-id",
+        type=str,
+        default=None,
+        help="Unique identifier for saving experiment results",
+    )
     parser.add_argument("--seed", type=int, help="defaults to the seed in metadata.json")
     parser.add_argument("--max-training-targets", type=int, default=2048)
     parser.add_argument("--max-validation-targets", type=int, default=512)
