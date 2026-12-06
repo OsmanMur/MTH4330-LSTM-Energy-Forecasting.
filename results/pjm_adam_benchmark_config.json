@@ -1,0 +1,28 @@
+{
+  "dataset": "PJM",
+  "window_size": 24,
+  "hidden_size": 4,
+  "epochs": 5,
+  "learning_rate": 0.001,
+  "optimizer": "adam",
+  "run_id": "adam_benchmark",
+  "seed": 42,
+  "max_training_targets": 2048,
+  "max_validation_targets": 512,
+  "archive": "data/pjm.npz",
+  "metadata": "data/metadata.json",
+  "input_features": 1,
+  "forecast_horizon_hours": 1,
+  "original_unit": "MW",
+  "train_end": 101774,
+  "val_end": 123583,
+  "scaler": {
+    "data_min": 14544.0,
+    "data_max": 62009.0,
+    "data_range": 47465.0
+  },
+  "target_selection": "Evenly spaced subset of each common eligible split, in chronological order",
+  "training_examples": 2048,
+  "validation_examples": 512,
+  "numpy_version": "2.2.6"
+}
