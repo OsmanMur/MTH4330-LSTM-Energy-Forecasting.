@@ -1,6 +1,20 @@
 # LSTM Energy Forecasting
 
-This MTH 4330 project forecasts next-hour electricity demand with a from-scratch NumPy LSTM. The current experiment trains and validates on PJM. The repository also includes prepared NYIS and Household archives.
+This MTH 4330 project forecasts next-hour electricity demand with a from-scratch NumPy LSTM. The training script supports PJM, EIA NYIS, and UCI Household.
+
+## Run the three dataset smoke tests
+
+From the repository root, install the dependencies in `requirements.txt` in a Python 3.10 environment, then run:
+
+```bash
+python -m src.train_lstm --dataset pjm
+python -m src.train_lstm --dataset nyis
+python -m src.train_lstm --dataset household
+```
+
+The defaults are a 24-hour window, four hidden units, five epochs, a learning rate of 0.01, and seed 42 from `data/metadata.json`. Each run uses a fixed, evenly spaced subset of up to 2,048 training targets and 512 validation targets. Both subsets come from the archive's common eligible indices, so changing the window length preserves the target hours. The test split is checked for eligibility during setup.
+
+Each command writes `results/<dataset>_loss_history.csv` and `results/<dataset>_config.json`, replacing that dataset's previous outputs. Training MSE averages the pre-update squared errors. Validation MSE is measured with the fixed end-of-epoch model. Both use scaled demand. Run `python -m src.train_lstm --help` for the available configuration options.
 
 ## Reproduce the PJM experiment
 
