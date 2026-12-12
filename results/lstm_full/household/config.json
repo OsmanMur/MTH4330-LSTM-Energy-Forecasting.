@@ -1,0 +1,14 @@
+{
+  "hidden_size": 16,
+  "learning_rate": 0.003,
+  "epochs": 14,
+  "dataset": "Household",
+  "window_size": 24,
+  "optimizer": "adam",
+  "seed": 42,
+  "batch_size": 1,
+  "numpy_version": "2.2.6",
+  "data_signature": "bd163808213022384013de46ba6ac0ce56681c399f16c7f0d496b4b7724d14d0",
+  "training_examples": 22221,
+  "validation_examples": 4766
+}

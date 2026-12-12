@@ -1,0 +1,16 @@
+{
+    "MSE": 156877.26499333,
+    "RMSE": 396.07734723577664,
+    "MAE": 315.0654374280982,
+    "MAPE": 1.8496004994040316,
+    "sMAPE": 1.8400701760077964,
+    "Samples": 3946,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "LSTM",
+    "Split": "val",
+    "Unit": "MWh",
+    "Parameter Count": 101,
+    "Best Epoch": 2,
+    "Normalized Validation MSE": 0.00044561053738147757
+}

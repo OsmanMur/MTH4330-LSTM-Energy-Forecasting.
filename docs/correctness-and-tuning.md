@@ -231,3 +231,60 @@ including configurations, loss histories, and summary tables.
 
 The selected configurations are recommended starting
 points for full dataset training and baseline comparison.
+
+## Full-Data Training and Learning Rate Sensitivity
+
+### Full-Data Training
+
+The LSTM was trained on all eligible training samples using a 24-hour input window, Adam optimizer, and random seed 42. The training pipeline saves checkpoints, retains the weights with the lowest validation MSE, and exports evaluation metrics, predictions, and learning curves.
+
+| Dataset | Training Samples | Validation Samples | Parameters |
+|---|---:|---:|---:|
+| PJM | 97,550 | 20,964 | 101 |
+| NYIS | 18,075 | 3,946 | 101 |
+| Household | 22,221 | 4,766 | 1,169 |
+
+### Learning Rate Sensitivity
+
+The learning rates selected during initial tuning on sampled data resulted in unstable validation performance on the full PJM and NYIS datasets. Additional experiments were conducted using smaller learning rates while keeping the architecture and other training settings unchanged.
+
+| Dataset | Learning Rate | Normalized Validation MSE | Validation RMSE | Best Epoch |
+|---|---:|---:|---:|---:|
+| NYIS | 0.003 | 0.00112518 | 629.38 | 1 |
+| NYIS | 0.001 | 0.00044561 | 396.08 | 2 |
+| NYIS | 0.0003 | 0.00028966 | 319.33 | 7 |
+| NYIS | 0.0001 | 0.00021951 | 277.99 | 20 |
+| PJM | 0.01 | 0.00045871 | 1016.58 | 7 |
+| PJM | 0.0001 | 0.00020920 | 686.53 | 6 |
+| Household | 0.003 | 0.00887267 | 0.6063 | 13 |
+
+RMSE is reported in the original dataset units: MW for PJM, MWh for NYIS, and kW for Household.
+
+Reducing the learning rate improved validation RMSE by 55.8% for NYIS and 32.5% for PJM. Household exhibited stable training with its original configuration and was not retuned.
+
+### Selected Configurations
+
+| Dataset | Learning Rate | Hidden Size | Window Size | Best Epoch |
+|---|---:|---:|---:|---:|
+| PJM | 0.0001 | 4 | 24 | 6 |
+| NYIS | 0.0001 | 4 | 24 | 20 |
+| Household | 0.003 | 16 | 24 | 13 |
+
+### Reproduction
+
+```bash
+python -m src.train_full_lstm --dataset nyis
+python -m src.train_full_lstm --dataset pjm
+python -m src.train_full_lstm --dataset household
+
+python -m src.train_full_lstm --dataset nyis --learning-rate 0.001 --run-id lr001
+python -m src.train_full_lstm --dataset nyis --learning-rate 0.0003 --run-id lr0003
+python -m src.train_full_lstm --dataset nyis --learning-rate 0.0001 --run-id lr0001
+python -m src.train_full_lstm --dataset pjm --learning-rate 0.0001 --run-id lr0001
+```
+
+Results and checkpoints are stored in `results/lstm_full/`, and figures are stored in `figures/lstm_full/`.
+
+### Limitations
+
+These results are based on validation data and a single random seed. The additional LSTM tuning experiments must be accounted for when comparing against the vanilla RNN under an equal tuning budget. Final held-out test evaluation remains pending.
