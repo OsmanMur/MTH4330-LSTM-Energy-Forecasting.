@@ -1,0 +1,20 @@
+{
+    "MSE": 0.34727585892318985,
+    "RMSE": 0.5893011614812835,
+    "MAE": 0.4812464222901719,
+    "MAPE": 87.95513159605215,
+    "sMAPE": 53.77375819155493,
+    "Samples": 4644,
+    "Zero Actual Count": 0,
+    "Masked MAPE": 87.12770787810081,
+    "MAPE Threshold": 0.21413333333333334,
+    "MAPE Retained Samples": 4627,
+    "MAPE Excluded Samples": 17,
+    "MAPE Coverage (%)": 99.63393626184323,
+    "Dataset": "Household",
+    "Model": "Vanilla RNN",
+    "Split": "test",
+    "Unit": "kW",
+    "Parameter Count": 321,
+    "Window Length": 24
+}

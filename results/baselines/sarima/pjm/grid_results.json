@@ -1,0 +1,183 @@
+[
+    {
+        "candidate": "S1",
+        "order": [
+            1,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            0.9969441137742762,
+            0.9875927506199359,
+            0.0001334703820456288
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 279008.8903382644,
+            "RMSE": 528.2129214041099,
+            "MAE": 360.1557412249555,
+            "MAPE": 1.147351898427618,
+            "sMAPE": 1.1488173394708652,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "S1",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S2",
+        "order": [
+            2,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            1.8255935001333579,
+            -0.8311927986531147,
+            0.9875927533606267,
+            7.26882844206328e-05
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 126828.20385248626,
+            "RMSE": 356.1294762477353,
+            "MAE": 228.884339857965,
+            "MAPE": 0.7333313150473961,
+            "sMAPE": 0.733807177502292,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "S2",
+            "Converged": true,
+            "Parameter Count": 4
+        }
+    },
+    {
+        "candidate": "S3",
+        "order": [
+            1,
+            1,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            0.6882853642191007,
+            0.9236191802987646,
+            6.835506923112798e-05
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 122984.10389345264,
+            "RMSE": 350.6908950820546,
+            "MAE": 228.548597648972,
+            "MAPE": 0.7301865444566912,
+            "sMAPE": 0.7309156189137632,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "S3",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S4",
+        "order": [
+            1,
+            0,
+            1
+        ],
+        "seasonal_order": [
+            0,
+            1,
+            0,
+            24
+        ],
+        "parameters": [
+            0.966810450928662,
+            0.6975260799615404,
+            7.391728506840156e-05
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 136741.93999510552,
+            "RMSE": 369.7863437109401,
+            "MAE": 252.96795958646285,
+            "MAPE": 0.8108858438918393,
+            "sMAPE": 0.811327217303366,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "S4",
+            "Converged": false,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S5",
+        "order": [
+            1,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            0,
+            0,
+            1,
+            24
+        ],
+        "parameters": [
+            0.9969441135417877,
+            0.8057046146454897,
+            0.0003844383619593353
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 774458.6071319237,
+            "RMSE": 880.0332988767661,
+            "MAE": 683.1971815265144,
+            "MAPE": 2.190279059823217,
+            "sMAPE": 2.194586920811441,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "S5",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    }
+]

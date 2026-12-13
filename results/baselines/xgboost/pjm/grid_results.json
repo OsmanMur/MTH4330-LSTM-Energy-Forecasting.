@@ -1,0 +1,254 @@
+[
+    {
+        "candidate": "W24_A",
+        "window_size": 24,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 417164.81189658056,
+            "RMSE": 645.882970743602,
+            "MAE": 482.78331810592334,
+            "MAPE": 1.5223380483293463,
+            "sMAPE": 1.5229287668385545,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W24_A",
+            "Window Length": 24,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W24_B",
+        "window_size": 24,
+        "profile": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 364839.65017910965,
+            "RMSE": 604.0195776455508,
+            "MAE": 450.8988075712388,
+            "MAPE": 1.4197524563462964,
+            "sMAPE": 1.4201369121309708,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W24_B",
+            "Window Length": 24,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W24_C",
+        "window_size": 24,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 231298.77349207687,
+            "RMSE": 480.93531113038154,
+            "MAE": 354.91240349883327,
+            "MAPE": 1.1245161775390877,
+            "sMAPE": 1.1242065191914707,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W24_C",
+            "Window Length": 24,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W48_A",
+        "window_size": 48,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 328029.0654503335,
+            "RMSE": 572.7382172077689,
+            "MAE": 431.8196409256499,
+            "MAPE": 1.3592558223544677,
+            "sMAPE": 1.3589490903546102,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W48_A",
+            "Window Length": 48,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W48_B",
+        "window_size": 48,
+        "profile": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 315180.1385302796,
+            "RMSE": 561.4090652369978,
+            "MAE": 424.3356971849336,
+            "MAPE": 1.3373990187929325,
+            "sMAPE": 1.3366246373591992,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W48_B",
+            "Window Length": 48,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W48_C",
+        "window_size": 48,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 201823.31347291134,
+            "RMSE": 449.2474969022213,
+            "MAE": 337.4382603200278,
+            "MAPE": 1.069916092042183,
+            "sMAPE": 1.0691756724297912,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W48_C",
+            "Window Length": 48,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W168_A",
+        "window_size": 168,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 325553.9148361648,
+            "RMSE": 570.5733211745576,
+            "MAE": 433.34222701466234,
+            "MAPE": 1.3651365994602516,
+            "sMAPE": 1.3655954972109645,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W168_A",
+            "Window Length": 168,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W168_B",
+        "window_size": 168,
+        "profile": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 296680.53188649565,
+            "RMSE": 544.6838825286605,
+            "MAE": 411.9981302456112,
+            "MAPE": 1.2953542157341558,
+            "sMAPE": 1.295807613712135,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W168_B",
+            "Window Length": 168,
+            "Training Samples": 97550
+        }
+    },
+    {
+        "candidate": "W168_C",
+        "window_size": 168,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 196695.56091925333,
+            "RMSE": 443.50373270047385,
+            "MAE": 332.87275837724286,
+            "MAPE": 1.050669943941639,
+            "sMAPE": 1.0505731460818892,
+            "Samples": 20964,
+            "Zero Actual Count": 0,
+            "Dataset": "PJM",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MW",
+            "Candidate": "W168_C",
+            "Window Length": 168,
+            "Training Samples": 97550
+        }
+    }
+]

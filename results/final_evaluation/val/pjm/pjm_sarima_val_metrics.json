@@ -1,0 +1,15 @@
+{
+    "MSE": 122984.10389345264,
+    "RMSE": 350.6908950820546,
+    "MAE": 228.548597648972,
+    "MAPE": 0.7301865444566912,
+    "sMAPE": 0.7309156189137632,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "SARIMA",
+    "Split": "val",
+    "Unit": "MW",
+    "Candidate": "S3",
+    "Parameter Count": 3
+}

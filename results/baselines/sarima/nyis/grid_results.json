@@ -1,0 +1,183 @@
+[
+    {
+        "candidate": "S1",
+        "order": [
+            1,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            0.9948930526511688,
+            0.9157292006934565,
+            0.0001694815063349402
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 70870.93823457713,
+            "RMSE": 266.21596164500943,
+            "MAE": 185.4369051248185,
+            "MAPE": 1.1026778916682072,
+            "sMAPE": 1.104383606021405,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "S1",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S2",
+        "order": [
+            2,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            1.8626837922884216,
+            -0.8717686083708537,
+            0.978768770158802,
+            7.379292704002623e-05
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 35976.790803609976,
+            "RMSE": 189.67548814649186,
+            "MAE": 128.6372341649143,
+            "MAPE": 0.7631662728395546,
+            "sMAPE": 0.7635376302615555,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "S2",
+            "Converged": true,
+            "Parameter Count": 4
+        }
+    },
+    {
+        "candidate": "S3",
+        "order": [
+            1,
+            1,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            0.7706282647574534,
+            0.8603583762775928,
+            7.052038244614177e-05
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 33080.77307285364,
+            "RMSE": 181.88120593632988,
+            "MAE": 125.2823649770926,
+            "MAPE": 0.7428229283421279,
+            "sMAPE": 0.7432594585864264,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "S3",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S4",
+        "order": [
+            1,
+            0,
+            1
+        ],
+        "seasonal_order": [
+            0,
+            1,
+            0,
+            24
+        ],
+        "parameters": [
+            0.96626380810053,
+            0.6800330694603737,
+            8.622500190130903e-05
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 39628.16390356494,
+            "RMSE": 199.0682393139723,
+            "MAE": 137.62444377591132,
+            "MAPE": 0.8199020880950854,
+            "sMAPE": 0.8202771851872459,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "S4",
+            "Converged": false,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S5",
+        "order": [
+            1,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            0,
+            0,
+            1,
+            24
+        ],
+        "parameters": [
+            0.9951540166734383,
+            0.7478665307391497,
+            0.0004558436353567701
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 164776.9577485785,
+            "RMSE": 405.9272813553907,
+            "MAE": 328.0228694479277,
+            "MAPE": 1.9404880250350223,
+            "sMAPE": 1.944037316030835,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "S5",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    }
+]

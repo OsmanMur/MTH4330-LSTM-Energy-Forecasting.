@@ -1,0 +1,13 @@
+{
+    "hidden_size": 4,
+    "learning_rate": 0.0001,
+    "optimizer": "adam",
+    "epochs": 15,
+    "dataset": "PJM",
+    "window_size": 24,
+    "seed": 42,
+    "batch_size": 1,
+    "training_examples": 97550,
+    "validation_examples": 20964,
+    "torch_version": "2.15.0"
+}

@@ -1,0 +1,20 @@
+{
+    "MSE": 0.2246864364706348,
+    "RMSE": 0.4740110088074272,
+    "MAE": 0.3283324368818176,
+    "MAPE": 44.612667101750766,
+    "sMAPE": 35.26826049758795,
+    "Samples": 4644,
+    "Zero Actual Count": 0,
+    "Masked MAPE": 44.33120224687379,
+    "MAPE Threshold": 0.21413333333333334,
+    "MAPE Retained Samples": 4627,
+    "MAPE Excluded Samples": 17,
+    "MAPE Coverage (%)": 99.63393626184323,
+    "Dataset": "Household",
+    "Model": "XGBoost",
+    "Split": "test",
+    "Unit": "kW",
+    "Candidate": "W168_C",
+    "Window Length": 168
+}

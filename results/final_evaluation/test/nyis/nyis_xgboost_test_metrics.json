@@ -1,0 +1,15 @@
+{
+    "MSE": 42554.05688515315,
+    "RMSE": 206.28634682196773,
+    "MAE": 156.16599434721027,
+    "MAPE": 0.8985775968160642,
+    "sMAPE": 0.8980470471278088,
+    "Samples": 3776,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "XGBoost",
+    "Split": "test",
+    "Unit": "MWh",
+    "Candidate": "W24_C",
+    "Window Length": 24
+}

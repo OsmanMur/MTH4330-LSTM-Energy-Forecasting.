@@ -1,0 +1,13 @@
+{
+    "MSE": 1683861.756208819,
+    "RMSE": 1297.6369893806277,
+    "MAE": 932.1039026862645,
+    "MAPE": 5.42096600470656,
+    "sMAPE": 5.422693264188264,
+    "Samples": 3946,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "Seasonal Naive",
+    "Split": "val",
+    "Unit": "MWh"
+}

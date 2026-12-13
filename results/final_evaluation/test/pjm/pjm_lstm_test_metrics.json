@@ -1,0 +1,16 @@
+{
+    "MSE": 423375.3949185749,
+    "RMSE": 650.6730322662642,
+    "MAE": 505.06777575854164,
+    "MAPE": 1.674282643954444,
+    "sMAPE": 1.6599768056345479,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "LSTM",
+    "Split": "test",
+    "Unit": "MW",
+    "Parameter Count": 101,
+    "Window Length": 24,
+    "Selected Run": "pjm_lr0001"
+}

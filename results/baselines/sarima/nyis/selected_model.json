@@ -1,0 +1,36 @@
+{
+    "candidate": "S3",
+    "order": [
+        1,
+        1,
+        0
+    ],
+    "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+    ],
+    "parameters": [
+        0.7706282647574534,
+        0.8603583762775928,
+        7.052038244614177e-05
+    ],
+    "statsmodels_version": "0.14.6",
+    "metrics": {
+        "MSE": 33080.77307285364,
+        "RMSE": 181.88120593632988,
+        "MAE": 125.2823649770926,
+        "MAPE": 0.7428229283421279,
+        "sMAPE": 0.7432594585864264,
+        "Samples": 3946,
+        "Zero Actual Count": 0,
+        "Dataset": "NYIS",
+        "Model": "SARIMA",
+        "Split": "val",
+        "Unit": "MWh",
+        "Candidate": "S3",
+        "Converged": true,
+        "Parameter Count": 3
+    }
+}

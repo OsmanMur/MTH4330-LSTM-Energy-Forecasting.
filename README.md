@@ -73,7 +73,7 @@ The experiment starts from the committed processed archives. Each stores consecu
 
 - **Online training MSE** averages each training example’s squared error before its parameter update.
 - **Validation MSE** averages squared errors with the fixed end-of-epoch parameters.
-- Both metrics use each dataset’s own Min-Max scale. These runs cover training and validation. Test-set evaluation, tuning, and baseline comparisons are pending.
+- Both metrics use each dataset’s own Min-Max scale. These runs cover training and validation. Full-model tuning, baseline comparisons, and final test evaluation are documented below.
 
 ## PJM notebook
 
@@ -111,3 +111,160 @@ PY
 | [data/](data/) | Processed archives and dataset metadata |
 | [tests/test_lstm_gradients.py](tests/test_lstm_gradients.py) | Numerical gradient checks |
 | [results/](results/) | Loss histories, run configurations, and preprocessing summaries |
+
+## Final forecasting experiments
+
+The project evaluates five forecasting models:
+
+- Seasonal Naive (same hour on the previous day)
+- SARIMA
+- XGBoost
+- Vanilla RNN (PyTorch)
+- Custom LSTM (NumPy)
+
+All models are evaluated on identical eligible target timestamps
+using chronological train, validation, and test splits.
+Min-Max scaling is fitted exclusively on training data.
+Model selection uses validation performance, not test performance.
+
+## Baseline implementations
+
+| Script | Purpose |
+| --- | --- |
+| `src/seasonal_naive.py` | Seasonal Naive forecasting |
+| `src/sarima.py` | SARIMA training and tuning |
+| `src/xgboost.py` | XGBoost training and tuning |
+| `src/rnn.py` | Vanilla RNN training |
+| `src/xgboost_inference.py` | Isolated XGBoost inference |
+| `src/final_evaluation.py` | Unified model evaluation |
+| `src/peak_analysis.py` | Peak-demand analysis |
+| `src/plot_results.py` | Test metric comparisons |
+| `src/plot_learning_curves.py` | RNN and LSTM learning curves |
+
+The custom LSTM forward pass, BPTT, Adam optimizer,
+and inference are implemented using NumPy.
+PyTorch is used only for the Vanilla RNN baseline
+and numerical correctness verification.
+
+## Final neural network configurations
+
+| Setting | PJM | NYIS | Household |
+| --- | ---: | ---: | ---: |
+| Window size | 24 | 24 | 24 |
+| Hidden size | 4 | 4 | 16 |
+| Learning rate | 0.0001 | 0.0001 | 0.003 |
+| Maximum epochs | 15 | 20 | 14 |
+| Batch size | 1 | 1 | 1 |
+| Random seed | 42 | 42 | 42 |
+| RNN parameters | 33 | 33 | 321 |
+| LSTM parameters | 101 | 101 | 1169 |
+
+The final RNN and LSTM experiments use matched
+training configurations and validation-based checkpoint selection.
+
+## Final test results
+
+RMSE in each dataset's original units (lower is better):
+
+| Model | PJM (MW) | NYIS (MWh) | Household (kW) |
+| --- | ---: | ---: | ---: |
+| Seasonal Naive | 3053.29 | 1253.74 | 0.7609 |
+| SARIMA | **342.66** | **162.03** | 0.5418 |
+| XGBoost | 453.65 | 206.29 | **0.4740** |
+| Vanilla RNN | 641.61 | 267.66 | 0.5893 |
+| NumPy LSTM | 650.67 | 257.43 | 0.6027 |
+
+SARIMA achieves the lowest test RMSE on PJM and NYIS,
+while XGBoost achieves the lowest test RMSE on Household.
+The LSTM improves upon Seasonal Naive in RMSE
+across all three datasets.
+
+Complete evaluation metrics:
+
+- [Validation results](results/final_evaluation/val/summary_all.csv)
+- [Test results](results/final_evaluation/test/summary_all.csv)
+
+## Peak-demand analysis
+
+The highest eligible observed test demand is selected
+for each dataset. Forecasts from all five models are
+compared over the surrounding 24 hours on either side.
+
+The LSTM reduces absolute error relative to Seasonal Naive
+at the selected peak hours by approximately:
+
+- PJM: 82.63%
+- NYIS: 42.88%
+- Household: 24.10%
+
+These observations describe three selected peak hours
+and do not establish performance across all demand spikes.
+
+[Peak-demand results](figures/final_evaluation/peak_summary.csv)
+
+## Reproducing the visualizations
+
+From the repository root:
+
+```bash
+python -m src.peak_analysis
+python -m src.plot_results
+python -m src.plot_learning_curves
+```
+
+These scripts use saved predictions and training histories.
+No additional model training is required.
+
+Generated figures are available in
+[figures/final_evaluation/](figures/final_evaluation/).
+
+## Experimental limitations
+
+- The final RNN and LSTM configurations are matched,
+  but their complete hyperparameter search budgets differ.
+- The recurrent models have different parameter counts.
+- Household MAPE is sensitive to near-zero demand.
+  Masked MAPE and sMAPE provide supplementary metrics.
+- Existing numerical correctness tests pass their implemented
+  tolerances, but the stricter relative gradient error
+  threshold of 1e-5 has not been fully verified.
+- Dependencies record the local baseline and evaluation
+  environment. Fresh-environment reproducibility has
+  not yet been independently verified.
+
+
+## Reproducing baseline experiments and evaluation
+
+Run the following commands from the repository root.
+
+### Train and tune baselines
+
+```bash
+python -u -m src.seasonal_naive --dataset all
+python -u -m src.sarima --dataset all
+python -u -m src.xgboost --dataset all
+python -u -m src.rnn --dataset all
+```
+
+Baseline results, configurations, and trained model
+artifacts are saved in `results/baselines/`.
+
+### Reproduce validation and test results
+
+```bash
+python -u -m src.final_evaluation --dataset all --split val
+python -u -m src.final_evaluation --dataset all --split test
+```
+
+The evaluation uses saved baseline models and the
+selected NumPy LSTM checkpoints in `results/lstm_full/`.
+
+Results are saved in `results/final_evaluation/`,
+including individual predictions, evaluation metrics,
+and combined summary tables.
+
+The dataset argument supports `pjm`, `nyis`,
+`household`, and `all`.
+
+Training is not required when the saved model
+artifacts are already available.

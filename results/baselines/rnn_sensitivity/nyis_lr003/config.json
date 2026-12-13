@@ -1,0 +1,13 @@
+{
+    "hidden_size": 4,
+    "learning_rate": 0.003,
+    "optimizer": "adam",
+    "epochs": 20,
+    "dataset": "NYIS",
+    "window_size": 24,
+    "seed": 42,
+    "batch_size": 1,
+    "training_examples": 18075,
+    "validation_examples": 3946,
+    "torch_version": "2.15.0"
+}

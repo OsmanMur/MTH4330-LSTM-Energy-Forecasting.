@@ -1,0 +1,208 @@
+[
+    {
+        "candidate": "S1",
+        "order": [
+            1,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            0.8083196319513882,
+            0.26966525154929316,
+            0.010207286197177078
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 0.42040727683672513,
+            "RMSE": 0.6483882146035083,
+            "MAE": 0.4453225076682842,
+            "MAPE": 41.98343317906924,
+            "sMAPE": 40.313761089518586,
+            "Samples": 4766,
+            "Zero Actual Count": 0,
+            "Masked MAPE": 41.95710481948143,
+            "MAPE Threshold": 0.21413333333333334,
+            "MAPE Retained Samples": 4760,
+            "MAPE Excluded Samples": 6,
+            "MAPE Coverage (%)": 99.87410826689047,
+            "Dataset": "Household",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "kW",
+            "Candidate": "S1",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S2",
+        "order": [
+            2,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            0.7782246437510083,
+            0.03572509832609578,
+            0.2740584263919726,
+            0.0101944560777654
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 0.41914350169092907,
+            "RMSE": 0.6474129298144493,
+            "MAE": 0.44470626324116536,
+            "MAPE": 42.2123423905827,
+            "sMAPE": 40.136887440746136,
+            "Samples": 4766,
+            "Zero Actual Count": 0,
+            "Masked MAPE": 42.183969859658696,
+            "MAPE Threshold": 0.21413333333333334,
+            "MAPE Retained Samples": 4760,
+            "MAPE Excluded Samples": 6,
+            "MAPE Coverage (%)": 99.87410826689047,
+            "Dataset": "Household",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "kW",
+            "Candidate": "S2",
+            "Converged": true,
+            "Parameter Count": 4
+        }
+    },
+    {
+        "candidate": "S3",
+        "order": [
+            1,
+            1,
+            0
+        ],
+        "seasonal_order": [
+            1,
+            0,
+            0,
+            24
+        ],
+        "parameters": [
+            -0.11600955171581519,
+            0.21993791815228617,
+            0.01107714503875574
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 0.44970036851721795,
+            "RMSE": 0.6705970239400246,
+            "MAE": 0.464335188380007,
+            "MAPE": 47.38492330960493,
+            "sMAPE": 39.96340369841818,
+            "Samples": 4766,
+            "Zero Actual Count": 0,
+            "Masked MAPE": 47.34109125655858,
+            "MAPE Threshold": 0.21413333333333334,
+            "MAPE Retained Samples": 4760,
+            "MAPE Excluded Samples": 6,
+            "MAPE Coverage (%)": 99.87410826689047,
+            "Dataset": "Household",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "kW",
+            "Candidate": "S3",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S4",
+        "order": [
+            1,
+            0,
+            1
+        ],
+        "seasonal_order": [
+            0,
+            1,
+            0,
+            24
+        ],
+        "parameters": [
+            0.6134248254247835,
+            -0.02047059470358537,
+            0.01504307220198068
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 0.6093815392479363,
+            "RMSE": 0.7806289382593604,
+            "MAE": 0.5544807796774612,
+            "MAPE": 62.92082427985574,
+            "sMAPE": 50.85069528839814,
+            "Samples": 4766,
+            "Zero Actual Count": 0,
+            "Masked MAPE": 62.87720952627589,
+            "MAPE Threshold": 0.21413333333333334,
+            "MAPE Retained Samples": 4760,
+            "MAPE Excluded Samples": 6,
+            "MAPE Coverage (%)": 99.87410826689047,
+            "Dataset": "Household",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "kW",
+            "Candidate": "S4",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    },
+    {
+        "candidate": "S5",
+        "order": [
+            1,
+            0,
+            0
+        ],
+        "seasonal_order": [
+            0,
+            0,
+            1,
+            24
+        ],
+        "parameters": [
+            0.8355472370393112,
+            0.1876589250800653,
+            0.010407141556098617
+        ],
+        "statsmodels_version": "0.14.6",
+        "metrics": {
+            "MSE": 0.4289751265005162,
+            "RMSE": 0.6549619275198493,
+            "MAE": 0.44531897058394393,
+            "MAPE": 41.32146141061686,
+            "sMAPE": 39.54444238820454,
+            "Samples": 4766,
+            "Zero Actual Count": 0,
+            "Masked MAPE": 41.2902728203858,
+            "MAPE Threshold": 0.21413333333333334,
+            "MAPE Retained Samples": 4760,
+            "MAPE Excluded Samples": 6,
+            "MAPE Coverage (%)": 99.87410826689047,
+            "Dataset": "Household",
+            "Model": "SARIMA",
+            "Split": "val",
+            "Unit": "kW",
+            "Candidate": "S5",
+            "Converged": true,
+            "Parameter Count": 3
+        }
+    }
+]

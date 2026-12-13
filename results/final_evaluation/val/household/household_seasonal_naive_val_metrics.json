@@ -1,0 +1,18 @@
+{
+    "MSE": 0.92365373486794,
+    "RMSE": 0.9610690583240832,
+    "MAE": 0.6679243582710502,
+    "MAPE": 76.5049050909251,
+    "sMAPE": 52.763446997419216,
+    "Samples": 4766,
+    "Zero Actual Count": 0,
+    "Masked MAPE": 76.4698008256824,
+    "MAPE Threshold": 0.21413333333333334,
+    "MAPE Retained Samples": 4760,
+    "MAPE Excluded Samples": 6,
+    "MAPE Coverage (%)": 99.87410826689047,
+    "Dataset": "Household",
+    "Model": "Seasonal Naive",
+    "Split": "val",
+    "Unit": "kW"
+}

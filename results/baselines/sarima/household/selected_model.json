@@ -1,0 +1,42 @@
+{
+    "candidate": "S2",
+    "order": [
+        2,
+        0,
+        0
+    ],
+    "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+    ],
+    "parameters": [
+        0.7782246437510083,
+        0.03572509832609578,
+        0.2740584263919726,
+        0.0101944560777654
+    ],
+    "statsmodels_version": "0.14.6",
+    "metrics": {
+        "MSE": 0.41914350169092907,
+        "RMSE": 0.6474129298144493,
+        "MAE": 0.44470626324116536,
+        "MAPE": 42.2123423905827,
+        "sMAPE": 40.136887440746136,
+        "Samples": 4766,
+        "Zero Actual Count": 0,
+        "Masked MAPE": 42.183969859658696,
+        "MAPE Threshold": 0.21413333333333334,
+        "MAPE Retained Samples": 4760,
+        "MAPE Excluded Samples": 6,
+        "MAPE Coverage (%)": 99.87410826689047,
+        "Dataset": "Household",
+        "Model": "SARIMA",
+        "Split": "val",
+        "Unit": "kW",
+        "Candidate": "S2",
+        "Converged": true,
+        "Parameter Count": 4
+    }
+}

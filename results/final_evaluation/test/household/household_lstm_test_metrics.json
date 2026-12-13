@@ -1,0 +1,21 @@
+{
+    "MSE": 0.3632229350273355,
+    "RMSE": 0.6026797947727595,
+    "MAE": 0.4610167290502984,
+    "MAPE": 80.35114338312658,
+    "sMAPE": 48.531943535666635,
+    "Samples": 4644,
+    "Zero Actual Count": 0,
+    "Masked MAPE": 79.65657244095554,
+    "MAPE Threshold": 0.21413333333333334,
+    "MAPE Retained Samples": 4627,
+    "MAPE Excluded Samples": 17,
+    "MAPE Coverage (%)": 99.63393626184323,
+    "Dataset": "Household",
+    "Model": "LSTM",
+    "Split": "test",
+    "Unit": "kW",
+    "Parameter Count": 1169,
+    "Window Length": 24,
+    "Selected Run": "household"
+}

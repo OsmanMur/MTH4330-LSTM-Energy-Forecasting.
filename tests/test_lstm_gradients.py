@@ -40,7 +40,7 @@ class TestLSTMGradients(unittest.TestCase):
                         setattr(model, name, perturbed.item() if np.isscalar(original) else perturbed)
                         minus, _, _ = model.forward_sequence(input_window)
 
-                        numerical[index] = ((plus - target) ** 2 - (minus - target) ** 2) / (2 * step)
+                        numerical[index] = ((plus - minus) * (plus + minus - 2 * target)) / (2 * step)
                         perturbed[index] = value
                 finally:
                     setattr(model, name, original)
@@ -51,6 +51,11 @@ class TestLSTMGradients(unittest.TestCase):
                 # Use a symmetric scale with a floor for near-zero gradients.
                 scale = np.maximum(np.maximum(np.abs(analytical), np.abs(numerical)), atol)
                 relative_error = absolute_error / scale
+                self.assertLess(
+                    relative_error.max(),
+                    1e-5,
+                    f"{name}: Relative gradient error exceeds threshold",
+                )
                 print(f"{name:<12} {absolute_error.max():>18.3e} {relative_error.max():>21.3e}")
 
                 self.assertTrue(np.isfinite(analytical).all(), f"{name}: non-finite analytical gradient")

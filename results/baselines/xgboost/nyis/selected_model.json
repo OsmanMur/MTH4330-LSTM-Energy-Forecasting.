@@ -1,0 +1,28 @@
+{
+    "candidate": "W24_C",
+    "window_size": 24,
+    "profile": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8
+    },
+    "seed": 42,
+    "xgboost_version": "3.4.1",
+    "metrics": {
+        "MSE": 45318.76021562312,
+        "RMSE": 212.88203356700424,
+        "MAE": 159.88131676621978,
+        "MAPE": 0.9369004218341699,
+        "sMAPE": 0.9357804185959122,
+        "Samples": 3946,
+        "Zero Actual Count": 0,
+        "Dataset": "NYIS",
+        "Model": "XGBoost",
+        "Split": "val",
+        "Unit": "MWh",
+        "Candidate": "W24_C",
+        "Window Length": 24,
+        "Training Samples": 18075
+    }
+}
