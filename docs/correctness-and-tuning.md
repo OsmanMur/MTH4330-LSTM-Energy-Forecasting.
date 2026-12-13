@@ -285,6 +285,5 @@ python -m src.train_full_lstm --dataset pjm --learning-rate 0.0001 --run-id lr00
 
 Results and checkpoints are stored in `results/lstm_full/`, and figures are stored in `figures/lstm_full/`.
 
-### Limitations
-
-These results are based on validation data and a single random seed. The additional LSTM tuning experiments must be accounted for when comparing against the vanilla RNN under an equal tuning budget. Final held-out test evaluation remains pending.
+Final held-out test evaluation has been completed.
+See results/final_evaluation/test/summary_all.csv.

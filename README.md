@@ -63,6 +63,32 @@ The experiment starts from the committed processed archives. Each stores consecu
 2. **Training-only normalization.** Each archive uses a Min-Max transform fitted to its raw training slice. For PJM, the fitted endpoints are 14,544 MW and 62,009 MW. The script checks that the training-only transform reproduces the archived scaled values.
 3. **Common targets across windows.** The script checks that each eligible target and its preceding input window have finite readings. The common lists keep targets eligible for all three window lengths, so changing the window can preserve the same prediction hours.
 
+### Dataset selection and forecasting targets
+
+| Dataset | Target variable | Forecast unit |
+| --- | --- | --- |
+| PJM East | `PJME_MW` | MW |
+| EIA NYIS | `demand_mwh` | MWh |
+| UCI Household | Hourly mean of `Global_active_power` | kW |
+
+All models perform rolling one-hour-ahead forecasting using historical electricity demand.
+
+PJM East is identified by the actual dataset column, `PJME_MW`, despite the original filename containing AEP.
+
+The EIA dataset is the supplied NYIS hourly demand extract covering 2022–2024. NYIS and PJM are separate balancing authorities serving distinct regional markets. NYIS was selected to avoid using another PJM demand series. The two systems are interconnected, and the exact historical geographic boundaries of the PJM East dataset have not been independently established.
+
+The supplied NYIS CSV contains only timestamps and demand values. Its original extraction parameters, including the observed-demand selection, require source provenance confirmation.
+
+Household minute-level readings are aggregated into average hourly power in kW, requiring at least 45 valid minute readings per hour.
+
+The complete raw-data preprocessing pipeline is available in [notebook/data_preprocessing.ipynb](notebook/data_preprocessing.ipynb).
+
+**Source references:**
+
+- EIA Hourly Electric Grid Monitor: https://www.eia.gov/electricity/930-content/about.html
+- FERC NYISO: https://www.ferc.gov/industries-data/electric/electric-power-markets/nyiso
+- FERC PJM: https://ferc.gov/industries-data/electric/electric-power-markets/pjm
+
 ## Smoke-test results
 
 | Dataset | Online training MSE, epoch 5 | Validation MSE, epoch 1 | Validation MSE, epoch 5 | Saved outputs |
@@ -162,6 +188,16 @@ and numerical correctness verification.
 The final RNN and LSTM experiments use matched
 training configurations and validation-based checkpoint selection.
 
+### Recurrent model comparison
+
+Both recurrent models underwent an initial three-stage tuning procedure consisting of 51 experiments per model, investigating optimizer choice, learning rate, hidden size, window length, and training duration.
+
+The final RNN and LSTM configurations use identical inputs, window lengths, hidden sizes, learning rates, maximum epochs, batch sizes, and random seeds.
+
+Supplementary RNN learning-rate experiments conducted using training and validation data confirmed the existing learning-rate selections among the matched full-data configurations. These checks occurred after the initial test evaluation and did not change the selected models or reported test results.
+
+The complete historical tuning budgets were not identical. The recurrent models also differ in their trainable parameter counts due to architectural differences.
+
 ## Final test results
 
 RMSE in each dataset's original units (lower is better):
@@ -225,9 +261,11 @@ Generated figures are available in
 - The recurrent models have different parameter counts.
 - Household MAPE is sensitive to near-zero demand.
   Masked MAPE and sMAPE provide supplementary metrics.
-- Existing numerical correctness tests pass their implemented
-  tolerances, but the stricter relative gradient error
-  threshold of 1e-5 has not been fully verified.
+- All four automated numerical correctness tests passed.
+  The four-step finite-difference gradient check achieved
+  a maximum relative error of 2.747e-7, below 1e-5.
+- Forward states, predictions, and gradients were verified
+  against PyTorch's LSTMCell using identical parameters.
 - Dependencies record the local baseline and evaluation
   environment. Fresh-environment reproducibility has
   not yet been independently verified.
