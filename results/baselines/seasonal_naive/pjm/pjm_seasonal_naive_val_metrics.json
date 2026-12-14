@@ -1,0 +1,13 @@
+{
+    "MSE": 9493147.26054188,
+    "RMSE": 3081.095139806929,
+    "MAE": 2256.8509826369013,
+    "MAPE": 7.0274979398178425,
+    "sMAPE": 7.028874608178776,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "Seasonal Naive",
+    "Split": "val",
+    "Unit": "MW"
+}

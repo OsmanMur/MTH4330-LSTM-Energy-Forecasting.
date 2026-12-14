@@ -1,0 +1,15 @@
+{
+    "MSE": 196695.56091925333,
+    "RMSE": 443.50373270047385,
+    "MAE": 332.87275837724286,
+    "MAPE": 1.050669943941639,
+    "sMAPE": 1.0505731460818892,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "XGBoost",
+    "Split": "val",
+    "Unit": "MW",
+    "Candidate": "W168_C",
+    "Window Length": 168
+}

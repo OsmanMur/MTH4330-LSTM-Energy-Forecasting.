@@ -1,0 +1,28 @@
+{
+  "dataset": "Household",
+  "window_size": 24,
+  "hidden_size": 16,
+  "epochs": 20,
+  "learning_rate": 0.003,
+  "optimizer": "adam",
+  "run_id": "stage3_epochs",
+  "seed": 42,
+  "max_training_targets": 2048,
+  "max_validation_targets": 512,
+  "archive": "data/household.npz",
+  "metadata": "data/metadata.json",
+  "input_features": 1,
+  "forecast_horizon_hours": 1,
+  "original_unit": "kW",
+  "train_end": 24212,
+  "val_end": 29400,
+  "scaler": {
+    "data_min": 0.12400000000000001,
+    "data_max": 6.560533333333334,
+    "data_range": 6.436533333333334
+  },
+  "target_selection": "Evenly spaced subset of each common eligible split, in chronological order",
+  "training_examples": 2048,
+  "validation_examples": 512,
+  "numpy_version": "2.2.6"
+}

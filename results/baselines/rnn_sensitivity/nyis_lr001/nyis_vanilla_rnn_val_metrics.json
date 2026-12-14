@@ -1,0 +1,16 @@
+{
+    "MSE": 266641.53471572255,
+    "RMSE": 516.373445014093,
+    "MAE": 414.0497340146678,
+    "MAPE": 2.447137459613833,
+    "sMAPE": 2.4287505816096777,
+    "Samples": 3946,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "Vanilla RNN",
+    "Split": "val",
+    "Unit": "MWh",
+    "Best Epoch": 2,
+    "Normalized Validation MSE": 0.0007573964116339413,
+    "Parameter Count": 33
+}

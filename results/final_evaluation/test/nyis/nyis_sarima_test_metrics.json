@@ -1,0 +1,15 @@
+{
+    "MSE": 26252.283218534736,
+    "RMSE": 162.02556347235685,
+    "MAE": 112.2345837398157,
+    "MAPE": 0.6468799733816292,
+    "sMAPE": 0.6472779583212731,
+    "Samples": 3776,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "SARIMA",
+    "Split": "test",
+    "Unit": "MWh",
+    "Candidate": "S3",
+    "Parameter Count": 3
+}

@@ -1,0 +1,16 @@
+{
+    "MSE": 1033439.2820230107,
+    "RMSE": 1016.5821570453667,
+    "MAE": 816.5107162921354,
+    "MAPE": 2.721907142013074,
+    "sMAPE": 2.7055797727073907,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "LSTM",
+    "Split": "val",
+    "Unit": "MW",
+    "Parameter Count": 101,
+    "Best Epoch": 7,
+    "Normalized Validation MSE": 0.00045870977511614284
+}

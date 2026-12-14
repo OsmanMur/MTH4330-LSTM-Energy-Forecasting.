@@ -1,0 +1,12 @@
+{
+  "dataset": "PJM",
+  "window_size": 24,
+  "hidden_size": 4,
+  "epochs": 5,
+  "learning_rate": 0.003,
+  "optimizer": "adam",
+  "seed": 42,
+  "training_examples": 2048,
+  "validation_examples": 512,
+  "run_id": "stage1_adam_lr0.003_h4_w24"
+}

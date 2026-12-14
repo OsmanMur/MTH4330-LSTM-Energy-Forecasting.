@@ -1,0 +1,12 @@
+{
+  "dataset": "NYIS",
+  "window_size": 24,
+  "hidden_size": 4,
+  "epochs": 5,
+  "learning_rate": 0.01,
+  "optimizer": "sgd",
+  "seed": 42,
+  "training_examples": 2048,
+  "validation_examples": 512,
+  "run_id": "stage1_sgd_lr0.01_h4_w24"
+}

@@ -1,0 +1,15 @@
+{
+    "MSE": 463022.67759590334,
+    "RMSE": 680.4576971391413,
+    "MAE": 506.09672772001585,
+    "MAPE": 1.6097736665953604,
+    "sMAPE": 1.600858341589099,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "Vanilla RNN",
+    "Split": "val",
+    "Unit": "MW",
+    "Parameter Count": 33,
+    "Window Length": 24
+}

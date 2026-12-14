@@ -1,0 +1,20 @@
+{
+    "MSE": 0.29359561445925236,
+    "RMSE": 0.5418446405190812,
+    "MAE": 0.3636002482548404,
+    "MAPE": 42.276230762863754,
+    "sMAPE": 40.14310578497954,
+    "Samples": 4644,
+    "Zero Actual Count": 0,
+    "Masked MAPE": 42.12673007541286,
+    "MAPE Threshold": 0.21413333333333334,
+    "MAPE Retained Samples": 4627,
+    "MAPE Excluded Samples": 17,
+    "MAPE Coverage (%)": 99.63393626184323,
+    "Dataset": "Household",
+    "Model": "SARIMA",
+    "Split": "test",
+    "Unit": "kW",
+    "Candidate": "S2",
+    "Parameter Count": 4
+}

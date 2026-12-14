@@ -1,0 +1,14 @@
+{
+  "hidden_size": 4,
+  "learning_rate": 0.01,
+  "epochs": 15,
+  "dataset": "PJM",
+  "window_size": 24,
+  "optimizer": "adam",
+  "seed": 42,
+  "batch_size": 1,
+  "numpy_version": "2.2.6",
+  "data_signature": "97a6152b30883b752dd8c6f130736fc44d94623a2323ec4fa415b103ddc8d632",
+  "training_examples": 97550,
+  "validation_examples": 20964
+}

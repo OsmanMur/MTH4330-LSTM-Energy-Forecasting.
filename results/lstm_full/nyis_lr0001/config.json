@@ -1,0 +1,14 @@
+{
+  "hidden_size": 4,
+  "learning_rate": 0.0001,
+  "epochs": 20,
+  "dataset": "NYIS",
+  "window_size": 24,
+  "optimizer": "adam",
+  "seed": 42,
+  "batch_size": 1,
+  "numpy_version": "2.2.6",
+  "data_signature": "4f968f0e36869578d9778c7303012d491bbbde7e80a7e0b0cf9a41d18d1d3099",
+  "training_examples": 18075,
+  "validation_examples": 3946
+}

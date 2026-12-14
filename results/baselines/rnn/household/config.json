@@ -1,0 +1,13 @@
+{
+    "hidden_size": 16,
+    "learning_rate": 0.003,
+    "optimizer": "adam",
+    "epochs": 14,
+    "dataset": "Household",
+    "window_size": 24,
+    "seed": 42,
+    "batch_size": 1,
+    "training_examples": 22221,
+    "validation_examples": 4766,
+    "torch_version": "2.15.0"
+}

@@ -1,0 +1,16 @@
+{
+    "MSE": 66271.9836414247,
+    "RMSE": 257.43345478283254,
+    "MAE": 199.4317100262941,
+    "MAPE": 1.1413394599345583,
+    "sMAPE": 1.1398801090484478,
+    "Samples": 3776,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "LSTM",
+    "Split": "test",
+    "Unit": "MWh",
+    "Parameter Count": 101,
+    "Window Length": 24,
+    "Selected Run": "nyis_lr0001"
+}

@@ -1,0 +1,16 @@
+{
+    "MSE": 2262646.6361221937,
+    "RMSE": 1504.2096383557025,
+    "MAE": 1063.1801708986045,
+    "MAPE": 3.389524754122994,
+    "sMAPE": 3.457450917354385,
+    "Samples": 20964,
+    "Zero Actual Count": 0,
+    "Dataset": "PJM",
+    "Model": "Vanilla RNN",
+    "Split": "val",
+    "Unit": "MW",
+    "Best Epoch": 8,
+    "Normalized Validation MSE": 0.001004314571429073,
+    "Parameter Count": 33
+}

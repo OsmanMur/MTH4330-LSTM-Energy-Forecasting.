@@ -1,0 +1,254 @@
+[
+    {
+        "candidate": "W24_A",
+        "window_size": 24,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 70443.00813379242,
+            "RMSE": 265.4110173557089,
+            "MAE": 201.03775953027778,
+            "MAPE": 1.1872744401426778,
+            "sMAPE": 1.1869436573367282,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W24_A",
+            "Window Length": 24,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W24_B",
+        "window_size": 24,
+        "profile": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 63232.42140909277,
+            "RMSE": 251.4605762522085,
+            "MAE": 190.08405063038023,
+            "MAPE": 1.1194350169153044,
+            "sMAPE": 1.1186171412618509,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W24_B",
+            "Window Length": 24,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W24_C",
+        "window_size": 24,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 45318.76021562312,
+            "RMSE": 212.88203356700424,
+            "MAE": 159.88131676621978,
+            "MAPE": 0.9369004218341699,
+            "sMAPE": 0.9357804185959122,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W24_C",
+            "Window Length": 24,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W48_A",
+        "window_size": 48,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 69520.97993723679,
+            "RMSE": 263.6683142458281,
+            "MAE": 197.75167505761482,
+            "MAPE": 1.165516073310101,
+            "sMAPE": 1.1652121846578711,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W48_A",
+            "Window Length": 48,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W48_B",
+        "window_size": 48,
+        "profile": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 65173.32854863438,
+            "RMSE": 255.29067462137033,
+            "MAE": 191.34009890275564,
+            "MAPE": 1.1251859107330164,
+            "sMAPE": 1.1242499399175303,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W48_B",
+            "Window Length": 48,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W48_C",
+        "window_size": 48,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 46167.638938987686,
+            "RMSE": 214.8665607743273,
+            "MAE": 159.70365032913503,
+            "MAPE": 0.9355725322804034,
+            "sMAPE": 0.9342644840781998,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W48_C",
+            "Window Length": 48,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W168_A",
+        "window_size": 168,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 69033.8019916352,
+            "RMSE": 262.74284384476624,
+            "MAE": 200.82109230399337,
+            "MAPE": 1.184744165115039,
+            "sMAPE": 1.1847126651900222,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W168_A",
+            "Window Length": 168,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W168_B",
+        "window_size": 168,
+        "profile": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "subsample": 1.0
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 65365.13564866192,
+            "RMSE": 255.66606276285853,
+            "MAE": 194.44644228228944,
+            "MAPE": 1.1443959609610743,
+            "sMAPE": 1.1439187211886745,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W168_B",
+            "Window Length": 168,
+            "Training Samples": 18075
+        }
+    },
+    {
+        "candidate": "W168_C",
+        "window_size": 168,
+        "profile": {
+            "n_estimators": 300,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8
+        },
+        "seed": 42,
+        "xgboost_version": "3.4.1",
+        "metrics": {
+            "MSE": 46984.355645330885,
+            "RMSE": 216.75874987028985,
+            "MAE": 161.87809493383762,
+            "MAPE": 0.9434633376202132,
+            "sMAPE": 0.9427317068573362,
+            "Samples": 3946,
+            "Zero Actual Count": 0,
+            "Dataset": "NYIS",
+            "Model": "XGBoost",
+            "Split": "val",
+            "Unit": "MWh",
+            "Candidate": "W168_C",
+            "Window Length": 168,
+            "Training Samples": 18075
+        }
+    }
+]

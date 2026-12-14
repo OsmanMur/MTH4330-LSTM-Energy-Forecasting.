@@ -1,0 +1,15 @@
+{
+    "MSE": 71642.1369016278,
+    "RMSE": 267.6604881218515,
+    "MAE": 207.36874897521932,
+    "MAPE": 1.1904523114248626,
+    "sMAPE": 1.1873637177139718,
+    "Samples": 3776,
+    "Zero Actual Count": 0,
+    "Dataset": "NYIS",
+    "Model": "Vanilla RNN",
+    "Split": "test",
+    "Unit": "MWh",
+    "Parameter Count": 33,
+    "Window Length": 24
+}
